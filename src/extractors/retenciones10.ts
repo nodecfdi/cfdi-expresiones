@@ -64,48 +64,39 @@ export class Retenciones10 implements ExpressionExtractorInterface {
   }
 
   public format(values: Record<string, string>): string {
-    let receptorKey = 'rr';
-
-    if (values.rr) {
-      values.rr = formatRfcXml(values[receptorKey]);
-    }
-
-    if (values.nr) {
-      receptorKey = 'nr';
-      values.nr = formatForeignTaxId20(values.nr);
-    }
+    const receptor = values.nr
+      ? `nr=${formatForeignTaxId20(values.nr)}`
+      : `rr=${formatRfcXml(values.rr || '')}`;
 
     return `?${[
       `re=${formatRfcXml(values.re || '')}`,
-      `${receptorKey}=${values[receptorKey] || ''}`,
+      receptor,
       `tt=${formatTotal10x6(values.tt || '')}`,
       `id=${values.id || ''}`,
     ].join('&')}`;
   }
 
   private obtainReceptorValues(helper: DomHelper): { rfcReceptorKey: string; rfcReceptor: string } {
-    let rfcReceptorKey = 'rr';
-    let rfcReceptor = helper.findAttribute(
+    const rfcNacional = helper.findAttribute(
       retencionesNodeName,
       'retenciones:Receptor',
       'retenciones:Nacional',
       'RFCRecep',
     );
-
-    if (rfcReceptor === null) {
-      rfcReceptorKey = 'nr';
-      rfcReceptor = helper.findAttribute(
-        retencionesNodeName,
-        'retenciones:Receptor',
-        'retenciones:Extranjero',
-        'NumRegIdTrib',
-      );
+    if (rfcNacional !== null) {
+      return { rfcReceptorKey: 'rr', rfcReceptor: rfcNacional };
     }
 
-    if (rfcReceptor === null) {
-      throw new AttributeNotFoundError('RET 1.0 receiver tax id cannot be found');
+    const numRegIdTrib = helper.findAttribute(
+      retencionesNodeName,
+      'retenciones:Receptor',
+      'retenciones:Extranjero',
+      'NumRegIdTrib',
+    );
+    if (numRegIdTrib !== null) {
+      return { rfcReceptorKey: 'nr', rfcReceptor: numRegIdTrib };
     }
 
-    return { rfcReceptorKey, rfcReceptor };
+    throw new AttributeNotFoundError('RET 1.0 receiver tax id cannot be found');
   }
 }

@@ -91,6 +91,8 @@ describe('extractors Retenciones20', () => {
       fe: '...qsIe6w==',
     };
     expect(extractor.format(parameters)).toBe(expectedRetenciones20);
+    expect(extractor.format(parameters)).toBe(expectedRetenciones20);
+    expect(parameters.rr).toBe('Ñ&A991231AA0');
   });
 
   test('format foreign', () => {
@@ -110,6 +112,8 @@ describe('extractors Retenciones20', () => {
       fe: '...qsIe6w==',
     };
     expect(extractor.format(parameters)).toBe(expectedRetenciones20);
+    expect(extractor.format(parameters)).toBe(expectedRetenciones20);
+    expect(parameters.nr).toBe('X');
   });
 
   test('format with empty', () => {

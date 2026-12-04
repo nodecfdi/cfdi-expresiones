@@ -28,13 +28,16 @@ export class MatchDetector {
     }
   }
 
-  public matches(document: Document): boolean {
-    try {
-      this.check(document);
-    } catch {
+  public matches(document?: Document): boolean {
+    const documentElement = document?.documentElement;
+    if (!documentElement) {
       return false;
     }
 
-    return true;
+    return (
+      documentElement.namespaceURI === this.namespaceUri
+      && documentElement.nodeName === this.elementName
+      && documentElement.getAttribute(this.versionName) === this.versionValue
+    );
   }
 }

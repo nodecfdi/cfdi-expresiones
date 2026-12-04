@@ -84,4 +84,8 @@ describe('dom helper', () => {
     const attribute = helper.getAttribute('b:books', 'b:library', 't:topic', 'b:book', 'author');
     expect(attribute).toBe('Carlos C Soto');
   });
+
+  test('returns null finding attribute with empty path', () => {
+    expect(helper.findAttribute()).toBeNull();
+  });
 });

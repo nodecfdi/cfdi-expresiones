@@ -108,4 +108,10 @@ describe('discover extractor', () => {
   test('format using cfdi33', () => {
     expect(extractor.format({}, 'CFDI33')).not.toBe('');
   });
+
+  test('format does not mutate input values', () => {
+    const values = { type: 'CFDI33', id: 'UUID' };
+    extractor.format(values, 'CFDI33');
+    expect(values).toStrictEqual({ type: 'CFDI33', id: 'UUID' });
+  });
 });

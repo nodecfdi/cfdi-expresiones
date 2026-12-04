@@ -80,6 +80,8 @@ describe('extractors Retenciones10', () => {
       id: 'fc1b47b2-42f3-4ca2-8587-36e0a216c4d5',
     };
     expect(extractor.format(parameters)).toBe(expectedRetenciones10);
+    expect(extractor.format(parameters)).toBe(expectedRetenciones10);
+    expect(parameters.rr).toBe('Ñ&A991231AA0');
   });
 
   test('format foreign', () => {
@@ -96,6 +98,8 @@ describe('extractors Retenciones10', () => {
       tt: '12345.67',
     };
     expect(extractor.format(parameters)).toBe(expectedRetenciones10);
+    expect(extractor.format(parameters)).toBe(expectedRetenciones10);
+    expect(parameters.nr).toBe('X');
   });
 
   test.each([

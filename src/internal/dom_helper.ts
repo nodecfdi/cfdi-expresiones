@@ -2,14 +2,14 @@ import type { Document, Element } from '@nodecfdi/cfdi-core';
 import { AttributeNotFoundError, ElementNotFoundError } from '../errors.js';
 
 export class DomHelper {
-  private readonly _document?: Document;
+  private readonly _document: Document;
 
   public constructor(document: Document) {
     this._document = document;
   }
 
   public rootElement(): Element {
-    if (!this._document?.documentElement) {
+    if (!this._document.documentElement) {
       throw new SyntaxError('DOMDocument does not have root element');
     }
 
@@ -27,7 +27,11 @@ export class DomHelper {
   }
 
   public findAttribute(...path: string[]): string | null {
-    const attribute = String(path.pop());
+    const attribute = path.pop();
+    if (!attribute) {
+      return null;
+    }
+
     const element = this.findElement(...path);
     if (!element?.hasAttribute(attribute)) {
       return null;
@@ -46,14 +50,14 @@ export class DomHelper {
   }
 
   public findElement(...path: string[]): Element | null {
-    const name = path.shift();
+    const [name, ...childNames] = path;
     const element = this.rootElement();
     if (name !== element.nodeName) {
       return null;
     }
 
     let childElement: Element | null = element;
-    for (const childName of path) {
+    for (const childName of childNames) {
       childElement = this.findFirstChildByName(childElement, childName);
       if (!childElement) {
         return null;
@@ -64,9 +68,9 @@ export class DomHelper {
   }
 
   public findFirstChildByName(parent: Element, name: string): Element | null {
-    for (let children = parent.firstChild; children; children = children.nextSibling) {
-      if (children.nodeType === 1 && name === children.nodeName) {
-        return children as Element;
+    for (let child = parent.firstChild; child; child = child.nextSibling) {
+      if (child.nodeType === 1 && name === child.nodeName) {
+        return child as Element;
       }
     }
 

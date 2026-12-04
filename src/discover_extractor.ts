@@ -56,29 +56,21 @@ export class DiscoverExtractor implements ExpressionExtractorInterface {
       );
     }
 
-    delete values.type;
+    if ('type' in values) {
+      const { type: _type, ...rest } = values;
+
+      return extractor.format(rest);
+    }
 
     return extractor.format(values);
   }
 
   protected findByUniqueName(uniqueName: string): ExpressionExtractorInterface | null {
-    for (const expression of this._expressions) {
-      if (uniqueName === expression.uniqueName()) {
-        return expression;
-      }
-    }
-
-    return null;
+    return this._expressions.find((expression) => expression.uniqueName() === uniqueName) ?? null;
   }
 
   protected findMatch(document: Document): ExpressionExtractorInterface | null {
-    for (const expression of this._expressions) {
-      if (expression.matches(document)) {
-        return expression;
-      }
-    }
-
-    return null;
+    return this._expressions.find((expression) => expression.matches(document)) ?? null;
   }
 
   protected getFirstMatch(document: Document): ExpressionExtractorInterface {
