@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
-import FormatTotal18x6 from '../../../../src/extractors/standards/format_total18x6.js';
+import { formatTotal18x6 } from '../../../../src/extractors/standards/format_total18x6.js';
 
-describe('class FormatTotal18x6', () => {
+describe('formatTotal18x6', () => {
   test.each([
     ['123.45', '123.45'],
     ['0.123456', '0.123456'],
@@ -14,9 +14,7 @@ describe('class FormatTotal18x6', () => {
   ])(
     'how total must be formatted input: %s - expected format: %s',
     (input: string, expectedFormat: string) => {
-      const extractor = new FormatTotal18x6();
-
-      expect(extractor.formatTotal(input)).toBe(expectedFormat);
+      expect(formatTotal18x6(input)).toBe(expectedFormat);
     },
   );
 });

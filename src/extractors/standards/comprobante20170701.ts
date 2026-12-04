@@ -4,13 +4,9 @@ import type { ExpressionExtractorInterface } from '../../types.js';
 import { UnmatchedDocumentError } from '../../errors.js';
 import DomHelper from '../../internal/dom_helper.js';
 import { cfdiNodeName } from '../../utils/constants.js';
-import FormatRfcXml from './format_rfc_xml.js';
-import FormatSelloLast8 from './format_sello_last8.js';
-import FormatTotal18x6 from './format_total18x6.js';
-
-const formatRfcXml = new FormatRfcXml();
-const formatTotal18x6 = new FormatTotal18x6();
-const formatSelloLast8 = new FormatSelloLast8();
+import { formatRfcXml } from './format_rfc_xml.js';
+import { formatSelloLast8 } from './format_sello_last8.js';
+import { formatTotal18x6 } from './format_total18x6.js';
 
 /**
  * Especificación técnica del código de barras bidimensional a incorporar en la representación impresa.
@@ -63,23 +59,11 @@ export default abstract class Comprobante20170701 implements ExpressionExtractor
   public format(values: Record<string, string>): string {
     return `https://verificacfdi.facturaelectronica.sat.gob.mx/default.aspx?${[
       `id=${values.id || ''}`,
-      `re=${this.formatRfc(values.re || '')}`,
-      `rr=${this.formatRfc(values.rr || '')}`,
-      `tt=${this.formatTotal(values.tt || '')}`,
-      `fe=${this.formatSello(values.fe || '')}`,
+      `re=${formatRfcXml(values.re || '')}`,
+      `rr=${formatRfcXml(values.rr || '')}`,
+      `tt=${formatTotal18x6(values.tt || '')}`,
+      `fe=${formatSelloLast8(values.fe || '')}`,
     ].join('&')}`;
-  }
-
-  public formatRfc(rfc: string): string {
-    return formatRfcXml.formatRfc(rfc);
-  }
-
-  public formatTotal(input: string): string {
-    return formatTotal18x6.formatTotal(input);
-  }
-
-  public formatSello(sello: string): string {
-    return formatSelloLast8.formatSello(sello);
   }
 
   public abstract uniqueName(): string;

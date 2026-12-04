@@ -4,11 +4,8 @@ import { UnmatchedDocumentError } from '../errors.js';
 import DomHelper from '../internal/dom_helper.js';
 import MatchDetector from '../internal/match_detector.js';
 import { cfdiNodeName } from '../utils/constants.js';
-import FormatRfcXml from './standards/format_rfc_xml.js';
-import FormatTotal10x6 from './standards/format_total10x6.js';
-
-const formatRfcXml = new FormatRfcXml();
-const formatTotal10x6 = new FormatTotal10x6();
+import { formatRfcXml } from './standards/format_rfc_xml.js';
+import { formatTotal10x6 } from './standards/format_total10x6.js';
 
 export default class Comprobante32 implements ExpressionExtractorInterface {
   private readonly _matchDetector: MatchDetector;
@@ -61,18 +58,10 @@ export default class Comprobante32 implements ExpressionExtractorInterface {
 
   public format(values: Record<string, string>): string {
     return `?${[
-      `re=${this.formatRfc(values.re || '')}`,
-      `rr=${this.formatRfc(values.rr || '')}`,
-      `tt=${this.formatTotal(values.tt || '')}`,
+      `re=${formatRfcXml(values.re || '')}`,
+      `rr=${formatRfcXml(values.rr || '')}`,
+      `tt=${formatTotal10x6(values.tt || '')}`,
       `id=${values.id || ''}`,
     ].join('&')}`;
-  }
-
-  public formatRfc(rfc: string): string {
-    return formatRfcXml.formatRfc(rfc);
-  }
-
-  public formatTotal(input: string): string {
-    return formatTotal10x6.formatTotal(input);
   }
 }

@@ -1,7 +1,3 @@
 import escapeXml from '../../utils/escape_xml.js';
 
-export default class FormatRfcXml {
-  public formatRfc(rfc: string): string {
-    return escapeXml(rfc);
-  }
-}
+export const formatRfcXml = (rfc: string): string => escapeXml(rfc);

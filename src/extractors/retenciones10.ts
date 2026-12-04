@@ -4,13 +4,9 @@ import { AttributeNotFoundError, UnmatchedDocumentError } from '../errors.js';
 import DomHelper from '../internal/dom_helper.js';
 import MatchDetector from '../internal/match_detector.js';
 import { retencionesNodeName } from '../utils/constants.js';
-import FormatForeignTaxId20 from './standards/format_foreign_tax_id20.js';
-import FormatRfcXml from './standards/format_rfc_xml.js';
-import FormatTotal10x6 from './standards/format_total10x6.js';
-
-const formatForeignTaxId20 = new FormatForeignTaxId20();
-const formatRfcXml = new FormatRfcXml();
-const formatTotal10x6 = new FormatTotal10x6();
+import { formatForeignTaxId20 } from './standards/format_foreign_tax_id20.js';
+import { formatRfcXml } from './standards/format_rfc_xml.js';
+import { formatTotal10x6 } from './standards/format_total10x6.js';
 
 export default class Retenciones10 implements ExpressionExtractorInterface {
   private readonly _matchDetector: MatchDetector;
@@ -58,7 +54,7 @@ export default class Retenciones10 implements ExpressionExtractorInterface {
     return {
       re: rfcEmisor,
       [rfcReceptorKey]: rfcReceptor,
-      tt: this.formatTotal(total),
+      tt: formatTotal10x6(total),
       id: uuid,
     };
   }
@@ -71,32 +67,20 @@ export default class Retenciones10 implements ExpressionExtractorInterface {
     let receptorKey = 'rr';
 
     if (values.rr) {
-      values.rr = this.formatRfc(values[receptorKey]);
+      values.rr = formatRfcXml(values[receptorKey]);
     }
 
     if (values.nr) {
       receptorKey = 'nr';
-      values.nr = this.formatForeignTaxId(values.nr);
+      values.nr = formatForeignTaxId20(values.nr);
     }
 
     return `?${[
-      `re=${this.formatRfc(values.re || '')}`,
+      `re=${formatRfcXml(values.re || '')}`,
       `${receptorKey}=${values[receptorKey] || ''}`,
-      `tt=${this.formatTotal(values.tt || '')}`,
+      `tt=${formatTotal10x6(values.tt || '')}`,
       `id=${values.id || ''}`,
     ].join('&')}`;
-  }
-
-  public formatForeignTaxId(foreignTaxId: string): string {
-    return formatForeignTaxId20.formatForeignTaxId(foreignTaxId);
-  }
-
-  public formatRfc(rfc: string): string {
-    return formatRfcXml.formatRfc(rfc);
-  }
-
-  public formatTotal(input: string): string {
-    return formatTotal10x6.formatTotal(input);
   }
 
   private obtainReceptorValues(helper: DomHelper): { rfcReceptorKey: string; rfcReceptor: string } {

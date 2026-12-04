@@ -4,15 +4,10 @@ import { AttributeNotFoundError, UnmatchedDocumentError } from '../errors.js';
 import DomHelper from '../internal/dom_helper.js';
 import MatchDetector from '../internal/match_detector.js';
 import { retencionesNodeName } from '../utils/constants.js';
-import FormatForeignTaxId20 from './standards/format_foreign_tax_id20.js';
-import FormatRfcXml from './standards/format_rfc_xml.js';
-import FormatSelloLast8 from './standards/format_sello_last8.js';
-import FormatTotal18x6 from './standards/format_total18x6.js';
-
-const formatForeignTaxId20 = new FormatForeignTaxId20();
-const formatRfcXml = new FormatRfcXml();
-const formatTotal18x6 = new FormatTotal18x6();
-const formatSelloLast8 = new FormatSelloLast8();
+import { formatForeignTaxId20 } from './standards/format_foreign_tax_id20.js';
+import { formatRfcXml } from './standards/format_rfc_xml.js';
+import { formatSelloLast8 } from './standards/format_sello_last8.js';
+import { formatTotal18x6 } from './standards/format_total18x6.js';
 
 export default class Retenciones20 implements ExpressionExtractorInterface {
   private readonly _matchDetector: MatchDetector;
@@ -74,37 +69,21 @@ export default class Retenciones20 implements ExpressionExtractorInterface {
     let receptorKey = 'rr';
 
     if (values.rr) {
-      values[receptorKey] = this.formatRfc(values[receptorKey]);
+      values[receptorKey] = formatRfcXml(values[receptorKey]);
     }
 
     if (values.nr) {
       receptorKey = 'nr';
-      values.nr = this.formatForeignTaxId(values.nr);
+      values.nr = formatForeignTaxId20(values.nr);
     }
 
     return `https://prodretencionverificacion.clouda.sat.gob.mx/?${[
       `id=${values.id || ''}`,
-      `re=${this.formatRfc(values.re || '')}`,
+      `re=${formatRfcXml(values.re || '')}`,
       `${receptorKey}=${values[receptorKey] || ''}`,
-      `tt=${this.formatTotal(values.tt || '')}`,
-      `fe=${this.formatSello(values.fe || '')}`,
+      `tt=${formatTotal18x6(values.tt || '')}`,
+      `fe=${formatSelloLast8(values.fe || '')}`,
     ].join('&')}`;
-  }
-
-  public formatForeignTaxId(foreignTaxId: string): string {
-    return formatForeignTaxId20.formatForeignTaxId(foreignTaxId);
-  }
-
-  public formatRfc(rfc: string): string {
-    return formatRfcXml.formatRfc(rfc);
-  }
-
-  public formatTotal(input: string): string {
-    return formatTotal18x6.formatTotal(input);
-  }
-
-  public formatSello(sello: string): string {
-    return formatSelloLast8.formatSello(sello);
   }
 
   private obtainReceptorValues(helper: DomHelper): { rfcReceptorKey: string; rfcReceptor: string } {

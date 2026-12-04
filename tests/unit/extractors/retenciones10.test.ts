@@ -105,7 +105,7 @@ describe('extractors Retenciones10', () => {
     ['ÑÑÑ', '00000000000000000ÑÑÑ'],
     ['A&Z', '0000000000000A&amp;Z'],
   ])('format foreign tax id input: %s - expected: %s', (input: string, expected: string) => {
-    expect(extractor.formatForeignTaxId(input)).toBe(expected);
+    expect(extractor.format({ nr: input })).toContain(`nr=${expected}`);
   });
 
   test('format with empty', () => {

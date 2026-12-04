@@ -1,5 +1,1 @@
-export default class FormatSelloLast8 {
-  public formatSello(sello: string): string {
-    return sello.slice(-8);
-  }
-}
+export const formatSelloLast8 = (sello: string): string => sello.slice(-8);
