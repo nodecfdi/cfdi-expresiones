@@ -1,4 +1,4 @@
-import { type Document } from '@nodecfdi/cfdi-core';
+import type { Document } from '@nodecfdi/cfdi-core';
 import { beforeEach, describe, expect, test } from 'vitest';
 import { UnmatchedDocumentError } from '../../../src/errors.js';
 import Comprobante40 from '../../../src/extractors/comprobante40.js';

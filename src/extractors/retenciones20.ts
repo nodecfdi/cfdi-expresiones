@@ -1,9 +1,9 @@
-import { type Document } from '@nodecfdi/cfdi-core';
+import type { Document } from '@nodecfdi/cfdi-core';
+import type { ExpressionExtractorInterface } from '../types.js';
 import { Mixin } from 'ts-mixer';
 import { AttributeNotFoundError, UnmatchedDocumentError } from '../errors.js';
 import DomHelper from '../internal/dom_helper.js';
 import MatchDetector from '../internal/match_detector.js';
-import { type ExpressionExtractorInterface } from '../types.js';
 import { retencionesNodeName } from '../utils/constants.js';
 import FormatForeignTaxId20 from './standards/format_foreign_tax_id20.js';
 import FormatRfcXml from './standards/format_rfc_xml.js';
@@ -12,8 +12,7 @@ import FormatTotal18x6 from './standards/format_total18x6.js';
 
 export default class Retenciones20
   extends Mixin(FormatForeignTaxId20, FormatRfcXml, FormatTotal18x6, FormatSelloLast8)
-  implements ExpressionExtractorInterface
-{
+  implements ExpressionExtractorInterface {
   private readonly _matchDetector: MatchDetector;
 
   public constructor() {

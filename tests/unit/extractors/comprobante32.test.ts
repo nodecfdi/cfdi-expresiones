@@ -1,4 +1,4 @@
-import { type Document } from '@nodecfdi/cfdi-core';
+import type { Document } from '@nodecfdi/cfdi-core';
 import { beforeEach, describe, expect, test } from 'vitest';
 import { UnmatchedDocumentError } from '../../../src/errors.js';
 import Comprobante32 from '../../../src/extractors/comprobante32.js';
@@ -22,8 +22,8 @@ describe('extractor Comprobante32', () => {
   });
 
   test('extract cfdi32', () => {
-    const expectedExpression =
-      '?re=CTO021007DZ8&rr=XAXX010101000&tt=0000004685.000000&id=80824F3B-323E-407B-8F8E-40D83FE2E69F';
+    const expectedExpression
+      = '?re=CTO021007DZ8&rr=XAXX010101000&tt=0000004685.000000&id=80824F3B-323E-407B-8F8E-40D83FE2E69F';
     expect(extractor.extract(document)).toBe(expectedExpression);
   });
 

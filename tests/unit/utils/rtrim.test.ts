@@ -1,5 +1,5 @@
-import { describe, expect, test } from 'vitest';
 import { encode } from 'entities';
+import { describe, expect, test } from 'vitest';
 import rtrim from '../../../src/utils/rtrim.js';
 
 describe('rtrim', () => {

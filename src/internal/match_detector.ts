@@ -1,4 +1,4 @@
-import { type Document } from '@nodecfdi/cfdi-core';
+import type { Document } from '@nodecfdi/cfdi-core';
 import { UnmatchedDocumentError } from '../errors.js';
 
 export default class MatchDetector {

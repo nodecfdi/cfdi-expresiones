@@ -1,4 +1,5 @@
-import { type Document, newDocument, newDocumentContent } from '@nodecfdi/cfdi-core';
+import type { Document } from '@nodecfdi/cfdi-core';
+import { newDocument, newDocumentContent } from '@nodecfdi/cfdi-core';
 import { beforeEach, describe, expect, test } from 'vitest';
 import { AttributeNotFoundError, ElementNotFoundError } from '../../../src/errors.js';
 import DomHelper from '../../../src/internal/dom_helper.js';

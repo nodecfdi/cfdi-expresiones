@@ -1,5 +1,5 @@
+import type { ExpressionExtractorInterface } from '../types.js';
 import MatchDetector from '../internal/match_detector.js';
-import { type ExpressionExtractorInterface } from '../types.js';
 import { cfdiNodeName } from '../utils/constants.js';
 import Comprobante20170701 from './standards/comprobante20170701.js';
 
@@ -8,8 +8,7 @@ import Comprobante20170701 from './standards/comprobante20170701.js';
  */
 export default class Comprobante40
   extends Comprobante20170701
-  implements ExpressionExtractorInterface
-{
+  implements ExpressionExtractorInterface {
   public constructor() {
     super(
       new MatchDetector('http://www.sat.gob.mx/cfd/4', cfdiNodeName, 'Version', '4.0'),

@@ -1,4 +1,4 @@
-import { type Document, type Element } from '@nodecfdi/cfdi-core';
+import type { Document, Element } from '@nodecfdi/cfdi-core';
 import { AttributeNotFoundError, ElementNotFoundError } from '../errors.js';
 
 export default class DomHelper {
@@ -27,13 +27,9 @@ export default class DomHelper {
   }
 
   public findAttribute(...path: string[]): string | null {
-    const attribute = `${path.pop()}`;
+    const attribute = String(path.pop());
     const element = this.findElement(...path);
-    if (element === null) {
-      return null;
-    }
-
-    if (!element.hasAttribute(attribute)) {
+    if (!element?.hasAttribute(attribute)) {
       return null;
     }
 

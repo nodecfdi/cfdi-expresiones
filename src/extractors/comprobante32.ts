@@ -1,17 +1,16 @@
-import { type Document } from '@nodecfdi/cfdi-core';
+import type { Document } from '@nodecfdi/cfdi-core';
+import type { ExpressionExtractorInterface } from '../types.js';
 import { Mixin } from 'ts-mixer';
 import { UnmatchedDocumentError } from '../errors.js';
 import DomHelper from '../internal/dom_helper.js';
 import MatchDetector from '../internal/match_detector.js';
-import { type ExpressionExtractorInterface } from '../types.js';
 import { cfdiNodeName } from '../utils/constants.js';
 import FormatRfcXml from './standards/format_rfc_xml.js';
 import FormatTotal10x6 from './standards/format_total10x6.js';
 
 export default class Comprobante32
   extends Mixin(FormatRfcXml, FormatTotal10x6)
-  implements ExpressionExtractorInterface
-{
+  implements ExpressionExtractorInterface {
   private readonly _matchDetector: MatchDetector;
 
   public constructor() {

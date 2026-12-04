@@ -1,4 +1,5 @@
-import { type Document, newDocument } from '@nodecfdi/cfdi-core';
+import type { Document } from '@nodecfdi/cfdi-core';
+import { newDocument } from '@nodecfdi/cfdi-core';
 import { beforeEach, describe, expect, test } from 'vitest';
 import DiscoverExtractor from '../../src/discover_extractor.js';
 import { UnmatchedDocumentError } from '../../src/errors.js';
