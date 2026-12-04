@@ -116,6 +116,10 @@ describe('extractors Retenciones20', () => {
     expect(parameters.nr).toBe('X');
   });
 
+  test('format uses nr when is set even if empty (like php isset)', () => {
+    expect(extractor.format({ nr: '' })).toContain('&nr=00000000000000000000&');
+  });
+
   test('format with empty', () => {
     expect(extractor.format({})).not.toBe('');
   });

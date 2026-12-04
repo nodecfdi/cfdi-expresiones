@@ -35,23 +35,25 @@ export class Retenciones10 extends BaseExtractor {
     ].join('&')}`;
   }
 
+  /**
+   * Same as PHP: values are read in order UUID, Emisor, Receptor, Total (affects which error is thrown first)
+   * and `tt` is returned already formatted.
+   */
   protected obtainValues(helper: DomHelper): Record<string, string> {
+    const id = helper.getAttribute(
+      retencionesNodeName,
+      'retenciones:Complemento',
+      'tfd:TimbreFiscalDigital',
+      'UUID',
+    );
+    const re = helper.getAttribute(retencionesNodeName, 'retenciones:Emisor', 'RFCEmisor');
+    const receptor = obtainRetencionesReceptor(helper, 'RFCRecep', 'NumRegIdTrib', 'RET 1.0');
     const total = helper.getAttribute(
       retencionesNodeName,
       'retenciones:Totales',
       'montoTotOperacion',
     );
 
-    return {
-      re: helper.getAttribute(retencionesNodeName, 'retenciones:Emisor', 'RFCEmisor'),
-      ...obtainRetencionesReceptor(helper, 'RFCRecep', 'NumRegIdTrib', 'RET 1.0'),
-      tt: formatTotal10x6(total),
-      id: helper.getAttribute(
-        retencionesNodeName,
-        'retenciones:Complemento',
-        'tfd:TimbreFiscalDigital',
-        'UUID',
-      ),
-    };
+    return { re, ...receptor, tt: formatTotal10x6(total), id };
   }
 }

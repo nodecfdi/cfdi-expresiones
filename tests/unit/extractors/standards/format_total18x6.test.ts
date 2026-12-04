@@ -11,6 +11,7 @@ describe('formatTotal18x6', () => {
     ['0', '0.0'],
     ['0.00', '0.0'],
     ['', '0.0'],
+    ['1e3', '1000.0'],
   ])(
     'how total must be formatted input: %s - expected format: %s',
     (input: string, expectedFormat: string) => {

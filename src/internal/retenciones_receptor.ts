@@ -37,7 +37,10 @@ export const obtainRetencionesReceptor = (
 };
 
 /**
- * Format the receiver expression part, `nr` takes precedence over `rr`.
+ * Format the receiver expression part, `nr` takes precedence over `rr` when it is set
+ * (same as PHP `isset`, so an empty string `nr` is still used).
  */
-export const formatRetencionesReceptor = (values: Record<string, string>): string =>
-  values.nr ? `nr=${formatForeignTaxId20(values.nr)}` : `rr=${formatRfcXml(values.rr || '')}`;
+export const formatRetencionesReceptor = (values: Record<string, string | undefined>): string =>
+  values.nr === undefined
+    ? `rr=${formatRfcXml(values.rr ?? '')}`
+    : `nr=${formatForeignTaxId20(values.nr)}`;

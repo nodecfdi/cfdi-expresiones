@@ -85,6 +85,11 @@ describe('dom helper', () => {
     expect(attribute).toBe('Carlos C Soto');
   });
 
+  test('throws exception getting attribute with empty path', () => {
+    expect(() => helper.getAttribute()).toThrow(SyntaxError);
+    expect(() => helper.getAttribute()).toThrow('Attribute path cannot be empty');
+  });
+
   test('returns null finding attribute with empty path', () => {
     expect(helper.findAttribute()).toBeNull();
   });

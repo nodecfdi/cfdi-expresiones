@@ -112,6 +112,31 @@ describe('extractors Retenciones10', () => {
     expect(extractor.format({ nr: input })).toContain(`nr=${expected}`);
   });
 
+  test('obtain foreign returns same values as php version (tt already formatted)', () => {
+    expect(extractor.obtain(document)).toStrictEqual({
+      re: 'AAA010101AAA',
+      nr: '1234567890',
+      tt: '0002000000.000000',
+      id: 'fc1b47b2-42f3-4ca2-8587-36e0a216c4d5',
+    });
+  });
+
+  test('obtain mexican returns same values as php version (tt already formatted)', () => {
+    const values = extractor.obtain(documentRet10Mexican());
+    expect(values).toStrictEqual({
+      re: 'AAA010101AAA',
+      rr: 'SUL010720JN8',
+      tt: '0002000000.000000',
+      id: 'fc1b47b2-42f3-4ca2-8587-36e0a216c4d5',
+    });
+    expect(Object.keys(values)).toStrictEqual(['re', 'rr', 'tt', 'id']);
+  });
+
+  test('format uses nr when is set even if empty (like php isset)', () => {
+    expect(extractor.format({ nr: '' })).toBe('?re=&nr=00000000000000000000&tt=0000000000.000000&id=');
+    expect(extractor.format({ rr: 'X', nr: 'Y' })).toContain('&nr=0000000000000000000Y&');
+  });
+
   test('format with empty', () => {
     expect(extractor.format({})).not.toBe('');
   });

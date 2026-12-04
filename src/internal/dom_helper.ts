@@ -17,6 +17,10 @@ export class DomHelper {
   }
 
   public getAttribute(...path: string[]): string {
+    if (path.length === 0) {
+      throw new SyntaxError('Attribute path cannot be empty');
+    }
+
     const value = this.findAttribute(...path);
     if (value === null) {
       throw new AttributeNotFoundError(

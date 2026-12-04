@@ -27,11 +27,19 @@ export class Comprobante32 extends BaseExtractor {
   }
 
   protected obtainValues(helper: DomHelper): Record<string, string> {
+    // UUID is read first (same as PHP), it defines which error is thrown first
+    const id = helper.getAttribute(
+      cfdiNodeName,
+      'cfdi:Complemento',
+      'tfd:TimbreFiscalDigital',
+      'UUID',
+    );
+
     return {
       re: helper.getAttribute(cfdiNodeName, 'cfdi:Emisor', 'rfc'),
       rr: helper.getAttribute(cfdiNodeName, 'cfdi:Receptor', 'rfc'),
       tt: helper.getAttribute(cfdiNodeName, 'total'),
-      id: helper.getAttribute(cfdiNodeName, 'cfdi:Complemento', 'tfd:TimbreFiscalDigital', 'UUID'),
+      id,
     };
   }
 }
