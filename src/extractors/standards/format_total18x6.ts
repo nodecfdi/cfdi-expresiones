@@ -1,5 +1,5 @@
 import { formatNumber, toFloat } from '@nodecfdi/cfdi-core';
-import rtrim from '#src/utils/rtrim';
+import rtrim from '../../utils/rtrim.js';
 
 export default class FormatTotal18x6 {
   public formatTotal(input: string): string {

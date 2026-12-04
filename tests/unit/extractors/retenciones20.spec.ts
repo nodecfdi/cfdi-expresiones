@@ -1,6 +1,6 @@
 import { type Document } from '@nodecfdi/cfdi-core';
-import { AttributeNotFoundError, UnmatchedDocumentError } from '#src/errors';
-import Retenciones20 from '#src/extractors/retenciones20';
+import { AttributeNotFoundError, UnmatchedDocumentError } from '../../../src/errors.js';
+import Retenciones20 from '../../../src/extractors/retenciones20.js';
 import {
   documentLoad,
   documentRet10Foreign,

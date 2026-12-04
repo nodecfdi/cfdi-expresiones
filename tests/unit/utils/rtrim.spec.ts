@@ -1,5 +1,5 @@
 import { encode } from 'entities';
-import rtrim from '#src/utils/rtrim';
+import rtrim from '../../../src/utils/rtrim.js';
 
 describe('rtrim', () => {
   test('rtrim default charList', () => {

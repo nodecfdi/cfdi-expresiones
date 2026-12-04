@@ -1,5 +1,5 @@
 import { type Document, type Element } from '@nodecfdi/cfdi-core';
-import { AttributeNotFoundError, ElementNotFoundError } from '#src/errors';
+import { AttributeNotFoundError, ElementNotFoundError } from '../errors.js';
 
 export default class DomHelper {
   private readonly _document?: Document;

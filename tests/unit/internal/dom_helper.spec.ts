@@ -1,6 +1,6 @@
 import { type Document, newDocument, newDocumentContent } from '@nodecfdi/cfdi-core';
-import { AttributeNotFoundError, ElementNotFoundError } from '#src/errors';
-import DomHelper from '#src/internal/dom_helper';
+import { AttributeNotFoundError, ElementNotFoundError } from '../../../src/errors.js';
+import DomHelper from '../../../src/internal/dom_helper.js';
 import { fileContentPath } from '../../test_utils.js';
 
 describe('dom helper', () => {

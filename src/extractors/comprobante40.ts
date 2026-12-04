@@ -1,7 +1,7 @@
-import Comprobante20170701 from '#src/extractors/standards/comprobante20170701';
-import MatchDetector from '#src/internal/match_detector';
-import { type ExpressionExtractorInterface } from '#src/types';
-import { cfdiNodeName } from '#src/utils/constants';
+import MatchDetector from '../internal/match_detector.js';
+import { type ExpressionExtractorInterface } from '../types.js';
+import { cfdiNodeName } from '../utils/constants.js';
+import Comprobante20170701 from './standards/comprobante20170701.js';
 
 /**
  * This class is using the CFDI Standard 2017-07-01. It's the same for CFDI 3.3 & 4.0.

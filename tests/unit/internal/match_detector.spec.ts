@@ -1,6 +1,6 @@
 import { type Document, newDocument, newDocumentContent } from '@nodecfdi/cfdi-core';
-import { UnmatchedDocumentError } from '#src/errors';
-import MatchDetector from '#src/internal/match_detector';
+import { UnmatchedDocumentError } from '../../../src/errors.js';
+import MatchDetector from '../../../src/internal/match_detector.js';
 import { fileContentPath } from '../../test_utils.js';
 
 describe('match detector', () => {

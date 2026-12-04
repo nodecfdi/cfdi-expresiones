@@ -1,13 +1,13 @@
 import { type Document } from '@nodecfdi/cfdi-core';
+import type MatchDetector from '../../internal/match_detector.js';
 import { Mixin } from 'ts-mixer';
-import { UnmatchedDocumentError } from '#src/errors';
-import FormatRfcXml from '#src/extractors/standards/format_rfc_xml';
-import FormatSelloLast8 from '#src/extractors/standards/format_sello_last8';
-import FormatTotal18x6 from '#src/extractors/standards/format_total18x6';
-import DomHelper from '#src/internal/dom_helper';
-import type MatchDetector from '#src/internal/match_detector';
-import { type ExpressionExtractorInterface } from '#src/types';
-import { cfdiNodeName } from '#src/utils/constants';
+import { UnmatchedDocumentError } from '../../errors.js';
+import DomHelper from '../../internal/dom_helper.js';
+import { type ExpressionExtractorInterface } from '../../types.js';
+import { cfdiNodeName } from '../../utils/constants.js';
+import FormatRfcXml from './format_rfc_xml.js';
+import FormatSelloLast8 from './format_sello_last8.js';
+import FormatTotal18x6 from './format_total18x6.js';
 
 /**
  * Especificación técnica del código de barras bidimensional a incorporar en la representación impresa.

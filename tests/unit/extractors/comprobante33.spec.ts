@@ -1,6 +1,6 @@
 import { type Document } from '@nodecfdi/cfdi-core';
-import { UnmatchedDocumentError } from '#src/errors';
-import Comprobante33 from '#src/extractors/comprobante33';
+import { UnmatchedDocumentError } from '../../../src/errors.js';
+import Comprobante33 from '../../../src/extractors/comprobante33.js';
 import { documentCfdi32, documentCfdi33, documentCfdi40 } from '../dom_documents_utils.js';
 
 describe('extractors Comprobante33', () => {
