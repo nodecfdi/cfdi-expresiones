@@ -52,18 +52,13 @@
     "build": "tsdown",
     "release": "release-it"
   },
-  "peerDependencies": {
-    "@nodecfdi/cfdi-core": "^2.0.0"
-  },
   "dependencies": {
-    "entities": "^9.0.0",
-    "ts-mixer": "^6.0.4"
+    "@nodecfdi/cfdi-core": "^2.0.0"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@eienjs/eslint-config": "^2.3.2",
-    "@nodecfdi/cfdi-core": "^2.0.0",
     "@types/node": "^26.6.11",
     "@vitest/coverage-istanbul": "^5.1.2",
     "auto-changelog": "^2.7.0",

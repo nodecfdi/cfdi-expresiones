@@ -1,6 +1,5 @@
 import type { Document } from '@nodecfdi/cfdi-core';
 import type { ExpressionExtractorInterface } from '../types.js';
-import { Mixin } from 'ts-mixer';
 import { UnmatchedDocumentError } from '../errors.js';
 import DomHelper from '../internal/dom_helper.js';
 import MatchDetector from '../internal/match_detector.js';
@@ -8,13 +7,13 @@ import { cfdiNodeName } from '../utils/constants.js';
 import FormatRfcXml from './standards/format_rfc_xml.js';
 import FormatTotal10x6 from './standards/format_total10x6.js';
 
-export default class Comprobante32
-  extends Mixin(FormatRfcXml, FormatTotal10x6)
-  implements ExpressionExtractorInterface {
+const formatRfcXml = new FormatRfcXml();
+const formatTotal10x6 = new FormatTotal10x6();
+
+export default class Comprobante32 implements ExpressionExtractorInterface {
   private readonly _matchDetector: MatchDetector;
 
   public constructor() {
-    super();
     this._matchDetector = new MatchDetector(
       'http://www.sat.gob.mx/cfd/3',
       cfdiNodeName,
@@ -67,5 +66,13 @@ export default class Comprobante32
       `tt=${this.formatTotal(values.tt || '')}`,
       `id=${values.id || ''}`,
     ].join('&')}`;
+  }
+
+  public formatRfc(rfc: string): string {
+    return formatRfcXml.formatRfc(rfc);
+  }
+
+  public formatTotal(input: string): string {
+    return formatTotal10x6.formatTotal(input);
   }
 }

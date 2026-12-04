@@ -1,5 +1,5 @@
-import { encode } from 'entities';
 import { describe, expect, test } from 'vitest';
+import escapeXml from '../../../src/utils/escape_xml.js';
 import rtrim from '../../../src/utils/rtrim.js';
 
 describe('rtrim', () => {
@@ -15,9 +15,10 @@ describe('rtrim', () => {
     expect(result).toBe(expected);
   });
 
-  test('html_entities with ampersand', () => {
-    const expected = 'today &amp; tomorrow is a good day';
-    const result = encode('today & tomorrow is a good day');
-    expect(result).toBe(expected);
+  test('escapeXml with special xml characters', () => {
+    expect(escapeXml('today & tomorrow is a good day')).toBe('today &amp; tomorrow is a good day');
+    expect(escapeXml('<tag attr="val" single=\'x\'>Ñ</tag>')).toBe(
+      '&lt;tag attr=&quot;val&quot; single=&apos;x&apos;&gt;Ñ&lt;/tag&gt;',
+    );
   });
 });

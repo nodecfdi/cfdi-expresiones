@@ -1,7 +1,7 @@
-import { encode, EncodingMode } from 'entities';
+import escapeXml from '../../utils/escape_xml.js';
 
 export default class FormatRfcXml {
   public formatRfc(rfc: string): string {
-    return encode(rfc, { mode: EncodingMode.UTF8 });
+    return escapeXml(rfc);
   }
 }

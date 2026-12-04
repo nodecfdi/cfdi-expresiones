@@ -1,6 +1,5 @@
 import type { Document } from '@nodecfdi/cfdi-core';
 import type { ExpressionExtractorInterface } from '../types.js';
-import { Mixin } from 'ts-mixer';
 import { AttributeNotFoundError, UnmatchedDocumentError } from '../errors.js';
 import DomHelper from '../internal/dom_helper.js';
 import MatchDetector from '../internal/match_detector.js';
@@ -10,13 +9,15 @@ import FormatRfcXml from './standards/format_rfc_xml.js';
 import FormatSelloLast8 from './standards/format_sello_last8.js';
 import FormatTotal18x6 from './standards/format_total18x6.js';
 
-export default class Retenciones20
-  extends Mixin(FormatForeignTaxId20, FormatRfcXml, FormatTotal18x6, FormatSelloLast8)
-  implements ExpressionExtractorInterface {
+const formatForeignTaxId20 = new FormatForeignTaxId20();
+const formatRfcXml = new FormatRfcXml();
+const formatTotal18x6 = new FormatTotal18x6();
+const formatSelloLast8 = new FormatSelloLast8();
+
+export default class Retenciones20 implements ExpressionExtractorInterface {
   private readonly _matchDetector: MatchDetector;
 
   public constructor() {
-    super();
     this._matchDetector = new MatchDetector(
       'http://www.sat.gob.mx/esquemas/retencionpago/2',
       retencionesNodeName,
@@ -88,6 +89,22 @@ export default class Retenciones20
       `tt=${this.formatTotal(values.tt || '')}`,
       `fe=${this.formatSello(values.fe || '')}`,
     ].join('&')}`;
+  }
+
+  public formatForeignTaxId(foreignTaxId: string): string {
+    return formatForeignTaxId20.formatForeignTaxId(foreignTaxId);
+  }
+
+  public formatRfc(rfc: string): string {
+    return formatRfcXml.formatRfc(rfc);
+  }
+
+  public formatTotal(input: string): string {
+    return formatTotal18x6.formatTotal(input);
+  }
+
+  public formatSello(sello: string): string {
+    return formatSelloLast8.formatSello(sello);
   }
 
   private obtainReceptorValues(helper: DomHelper): { rfcReceptorKey: string; rfcReceptor: string } {

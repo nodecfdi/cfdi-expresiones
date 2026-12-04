@@ -1,9 +1,9 @@
-import { encode, EncodingMode } from 'entities';
+import escapeXml from '../../utils/escape_xml.js';
 
 export default class FormatForeignTaxId20 {
   public formatForeignTaxId(foreignTaxId: string): string {
     // Codificar
-    let foreignTaxIdResult = encode(foreignTaxId, { mode: EncodingMode.UTF8 });
+    let foreignTaxIdResult = escapeXml(foreignTaxId);
     // Usar hasta un máximo de 20 posiciones
     foreignTaxIdResult = foreignTaxIdResult.slice(0, 20);
     // Crear un padding para establecer a 20 posiciones
