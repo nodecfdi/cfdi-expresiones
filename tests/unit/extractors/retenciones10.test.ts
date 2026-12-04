@@ -1,7 +1,7 @@
 import type { Document } from '@nodecfdi/cfdi-core';
 import { beforeEach, describe, expect, test } from 'vitest';
 import { AttributeNotFoundError, UnmatchedDocumentError } from '../../../src/errors.js';
-import Retenciones10 from '../../../src/extractors/retenciones10.js';
+import { Retenciones10 } from '../../../src/extractors/retenciones10.js';
 import {
   documentLoad,
   documentRet10Foreign,

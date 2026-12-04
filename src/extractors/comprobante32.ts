@@ -1,13 +1,13 @@
 import type { Document } from '@nodecfdi/cfdi-core';
 import type { ExpressionExtractorInterface } from '../types.js';
 import { UnmatchedDocumentError } from '../errors.js';
-import DomHelper from '../internal/dom_helper.js';
-import MatchDetector from '../internal/match_detector.js';
+import { DomHelper } from '../internal/dom_helper.js';
+import { MatchDetector } from '../internal/match_detector.js';
 import { cfdiNodeName } from '../utils/constants.js';
 import { formatRfcXml } from './standards/format_rfc_xml.js';
 import { formatTotal10x6 } from './standards/format_total10x6.js';
 
-export default class Comprobante32 implements ExpressionExtractorInterface {
+export class Comprobante32 implements ExpressionExtractorInterface {
   private readonly _matchDetector: MatchDetector;
 
   public constructor() {

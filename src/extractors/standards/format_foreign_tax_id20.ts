@@ -1,4 +1,4 @@
-import escapeXml from '../../utils/escape_xml.js';
+import { escapeXml } from '../../utils/escape_xml.js';
 
 export const formatForeignTaxId20 = (foreignTaxId: string): string => {
   // Codificar

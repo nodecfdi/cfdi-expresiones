@@ -1,13 +1,13 @@
 import type { Document } from '@nodecfdi/cfdi-core';
 import type { ExpressionExtractorInterface } from './types.js';
 import { UnmatchedDocumentError } from './errors.js';
-import Comprobante32 from './extractors/comprobante32.js';
-import Comprobante33 from './extractors/comprobante33.js';
-import Comprobante40 from './extractors/comprobante40.js';
-import Retenciones10 from './extractors/retenciones10.js';
-import Retenciones20 from './extractors/retenciones20.js';
+import { Comprobante32 } from './extractors/comprobante32.js';
+import { Comprobante33 } from './extractors/comprobante33.js';
+import { Comprobante40 } from './extractors/comprobante40.js';
+import { Retenciones10 } from './extractors/retenciones10.js';
+import { Retenciones20 } from './extractors/retenciones20.js';
 
-export default class DiscoverExtractor implements ExpressionExtractorInterface {
+export class DiscoverExtractor implements ExpressionExtractorInterface {
   private readonly _expressions: ExpressionExtractorInterface[];
 
   public constructor(...expressions: ExpressionExtractorInterface[]) {

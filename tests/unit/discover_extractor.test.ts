@@ -1,13 +1,13 @@
 import type { Document } from '@nodecfdi/cfdi-core';
 import { newDocument } from '@nodecfdi/cfdi-core';
 import { beforeEach, describe, expect, test } from 'vitest';
-import DiscoverExtractor from '../../src/discover_extractor.js';
+import { DiscoverExtractor } from '../../src/discover_extractor.js';
 import { UnmatchedDocumentError } from '../../src/errors.js';
-import Comprobante32 from '../../src/extractors/comprobante32.js';
-import Comprobante33 from '../../src/extractors/comprobante33.js';
-import Comprobante40 from '../../src/extractors/comprobante40.js';
-import Retenciones10 from '../../src/extractors/retenciones10.js';
-import Retenciones20 from '../../src/extractors/retenciones20.js';
+import { Comprobante32 } from '../../src/extractors/comprobante32.js';
+import { Comprobante33 } from '../../src/extractors/comprobante33.js';
+import { Comprobante40 } from '../../src/extractors/comprobante40.js';
+import { Retenciones10 } from '../../src/extractors/retenciones10.js';
+import { Retenciones20 } from '../../src/extractors/retenciones20.js';
 import {
   documentCfdi32,
   documentCfdi33,

@@ -6,7 +6,5 @@ const xmlEscapeMap: Record<string, string> = {
   '>': '&gt;',
 };
 
-const escapeXml = (value: string): string =>
+export const escapeXml = (value: string): string =>
   value.replaceAll(/["&'<>]/g, (char) => xmlEscapeMap[char] ?? char);
-
-export default escapeXml;

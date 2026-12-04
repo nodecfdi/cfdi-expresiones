@@ -1,4 +1,4 @@
-const rtrim = (string_: string, chart?: string): string => {
+export const rtrim = (string_: string, chart?: string): string => {
   const resultChart = chart
     ? chart.replaceAll(/([$()*+./:?[\]^{}])/g, String.raw`\$1`)
     : ' \\s\u{A0}';
@@ -7,5 +7,3 @@ const rtrim = (string_: string, chart?: string): string => {
 
   return string_.replace(re, '');
 };
-
-export default rtrim;

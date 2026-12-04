@@ -1,15 +1,15 @@
 import type { Document } from '@nodecfdi/cfdi-core';
 import type { ExpressionExtractorInterface } from '../types.js';
 import { AttributeNotFoundError, UnmatchedDocumentError } from '../errors.js';
-import DomHelper from '../internal/dom_helper.js';
-import MatchDetector from '../internal/match_detector.js';
+import { DomHelper } from '../internal/dom_helper.js';
+import { MatchDetector } from '../internal/match_detector.js';
 import { retencionesNodeName } from '../utils/constants.js';
 import { formatForeignTaxId20 } from './standards/format_foreign_tax_id20.js';
 import { formatRfcXml } from './standards/format_rfc_xml.js';
 import { formatSelloLast8 } from './standards/format_sello_last8.js';
 import { formatTotal18x6 } from './standards/format_total18x6.js';
 
-export default class Retenciones20 implements ExpressionExtractorInterface {
+export class Retenciones20 implements ExpressionExtractorInterface {
   private readonly _matchDetector: MatchDetector;
 
   public constructor() {

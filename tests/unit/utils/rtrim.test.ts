@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
-import escapeXml from '../../../src/utils/escape_xml.js';
-import rtrim from '../../../src/utils/rtrim.js';
+import { escapeXml } from '../../../src/utils/escape_xml.js';
+import { rtrim } from '../../../src/utils/rtrim.js';
 
 describe('rtrim', () => {
   test('rtrim default charList', () => {

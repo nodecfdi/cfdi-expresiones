@@ -1,7 +1,7 @@
 import type { Document } from '@nodecfdi/cfdi-core';
 import { UnmatchedDocumentError } from '../errors.js';
 
-export default class MatchDetector {
+export class MatchDetector {
   public constructor(
     public namespaceUri: string,
     public elementName: string,

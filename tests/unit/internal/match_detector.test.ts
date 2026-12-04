@@ -2,7 +2,7 @@ import type { Document } from '@nodecfdi/cfdi-core';
 import { newDocument, newDocumentContent } from '@nodecfdi/cfdi-core';
 import { beforeEach, describe, expect, test } from 'vitest';
 import { UnmatchedDocumentError } from '../../../src/errors.js';
-import MatchDetector from '../../../src/internal/match_detector.js';
+import { MatchDetector } from '../../../src/internal/match_detector.js';
 import { fileContentPath } from '../../../test_helpers/test_utils.js';
 
 describe('match detector', () => {
