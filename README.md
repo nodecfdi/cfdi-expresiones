@@ -55,13 +55,11 @@ https://prodretencionverificacion.clouda.sat.gob.mx/?id=ad662d33-6934-459c-a128-
 
 ## Documentación
 
-La documentación está disponible en el sitio web [NodeCfdi](https://nodecfdi.com/librarys/cfdi-expresiones/getting-started/)
+La documentación está disponible en el sitio web [NodeCfdi](https://nodecfdi.com/packages/cfdi-expresiones/getting-started/)
 
 ## Soporte
 
 Puedes obtener soporte abriendo un ticket en Github.
-
-Adicionalmente, esta librería pertenece a la comunidad [OcelotlStudio](https://ocelotlstudio.com), así que puedes usar los mismos canales de comunicación para obtener ayuda de algún miembro de la comunidad.
 
 ## Compatibilidad
 
@@ -76,7 +74,7 @@ Las contribuciones con bienvenidas. Por favor lee [CONTRIBUTING][] para más det
 
 ## Copyright and License
 
-The `@nodecfdi/cfdi-expresiones` library is copyright © [NodeCfdi](https://github.com/nodecfdi) - [OcelotlStudio](https://ocelotlstudio.com) and licensed for use under the MIT License (MIT). Please see [LICENSE][] for more information.
+The `@nodecfdi/cfdi-expresiones` library is copyright © [NodeCfdi](https://github.com/nodecfdi) and licensed for use under the MIT License (MIT). Please see [LICENSE][] for more information.
 
 [contributing]: https://github.com/nodecfdi/.github/blob/main/docs/CONTRIBUTING.md
 [changelog]: https://github.com/nodecfdi/cfdi-expresiones/blob/main/CHANGELOG.md
