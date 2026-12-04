@@ -1,4 +1,5 @@
 import { type Document } from '@nodecfdi/cfdi-core';
+import { beforeEach, describe, expect, test } from 'vitest';
 import { AttributeNotFoundError, UnmatchedDocumentError } from '../../../src/errors.js';
 import Retenciones10 from '../../../src/extractors/retenciones10.js';
 import {
@@ -7,7 +8,7 @@ import {
   documentRet10Mexican,
   documentRet20Foreign,
   documentRet20Mexican,
-} from '../dom_documents_utils.js';
+} from '../../../test_helpers/dom_documents_utils.js';
 
 describe('extractors Retenciones10', () => {
   let extractor: Retenciones10;

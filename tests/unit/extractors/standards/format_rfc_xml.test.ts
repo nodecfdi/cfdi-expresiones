@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import FormatRfcXml from '../../../../src/extractors/standards/format_rfc_xml.js';
 
 describe('class FormatRfcXml', () => {

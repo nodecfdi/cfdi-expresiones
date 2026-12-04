@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import { encode } from 'entities';
 import rtrim from '../../../src/utils/rtrim.js';
 

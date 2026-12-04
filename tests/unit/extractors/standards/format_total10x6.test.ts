@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import FormatTotal10x6 from '../../../../src/extractors/standards/format_total10x6.js';
 
 describe('formatTotal10x6', () => {

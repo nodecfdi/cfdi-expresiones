@@ -1,4 +1,5 @@
 import { type Document, newDocument } from '@nodecfdi/cfdi-core';
+import { beforeEach, describe, expect, test } from 'vitest';
 import DiscoverExtractor from '../../src/discover_extractor.js';
 import { UnmatchedDocumentError } from '../../src/errors.js';
 import Comprobante32 from '../../src/extractors/comprobante32.js';
@@ -14,7 +15,7 @@ import {
   documentRet10Mexican,
   documentRet20Foreign,
   documentRet20Mexican,
-} from './dom_documents_utils.js';
+} from '../../test_helpers/dom_documents_utils.js';
 
 describe('discover extractor', () => {
   let extractor: DiscoverExtractor;

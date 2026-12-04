@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import FormatSelloLast8 from '../../../../src/extractors/standards/format_sello_last8.js';
 
 describe('class FormatSelloLast8', () => {

@@ -1,7 +1,8 @@
 import { type Document } from '@nodecfdi/cfdi-core';
+import { beforeEach, describe, expect, test } from 'vitest';
 import { UnmatchedDocumentError } from '../../../src/errors.js';
 import Comprobante32 from '../../../src/extractors/comprobante32.js';
-import { documentCfdi32, documentCfdi33, documentCfdi40 } from '../dom_documents_utils.js';
+import { documentCfdi32, documentCfdi33, documentCfdi40 } from '../../../test_helpers/dom_documents_utils.js';
 
 describe('extractor Comprobante32', () => {
   let extractor: Comprobante32;

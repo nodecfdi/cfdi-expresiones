@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import FormatForeignTaxId20 from '../../../../src/extractors/standards/format_foreign_tax_id20.js';
 
 describe('class FormatForeignTaxId20', () => {

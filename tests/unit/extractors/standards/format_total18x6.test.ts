@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest';
 import FormatTotal18x6 from '../../../../src/extractors/standards/format_total18x6.js';
 
 describe('class FormatTotal18x6', () => {
