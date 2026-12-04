@@ -19,8 +19,9 @@ export class DomHelper {
   public getAttribute(...path: string[]): string {
     const value = this.findAttribute(...path);
     if (value === null) {
-      const attribute = path.pop();
-      throw new AttributeNotFoundError(`Attribute ${path.join('/')}@${attribute} not found`);
+      throw new AttributeNotFoundError(
+        `Attribute ${path.slice(0, -1).join('/')}@${path.at(-1)} not found`,
+      );
     }
 
     return value;
@@ -33,11 +34,8 @@ export class DomHelper {
     }
 
     const element = this.findElement(...path);
-    if (!element?.hasAttribute(attribute)) {
-      return null;
-    }
 
-    return element.getAttribute(attribute);
+    return element?.hasAttribute(attribute) ? element.getAttribute(attribute) : null;
   }
 
   public getElement(...path: string[]): Element {
@@ -51,23 +49,22 @@ export class DomHelper {
 
   public findElement(...path: string[]): Element | null {
     const [name, ...childNames] = path;
-    const element = this.rootElement();
+    let element: Element | null = this.rootElement();
     if (name !== element.nodeName) {
       return null;
     }
 
-    let childElement: Element | null = element;
     for (const childName of childNames) {
-      childElement = this.findFirstChildByName(childElement, childName);
-      if (!childElement) {
+      element = this.findFirstChildByName(element, childName);
+      if (!element) {
         return null;
       }
     }
 
-    return childElement;
+    return element;
   }
 
-  public findFirstChildByName(parent: Element, name: string): Element | null {
+  private findFirstChildByName(parent: Element, name: string): Element | null {
     for (let child = parent.firstChild; child; child = child.nextSibling) {
       if (child.nodeType === 1 && name === child.nodeName) {
         return child as Element;

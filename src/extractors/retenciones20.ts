@@ -1,23 +1,25 @@
-import type { Document } from '@nodecfdi/cfdi-core';
-import type { ExpressionExtractorInterface } from '../types.js';
-import { AttributeNotFoundError, UnmatchedDocumentError } from '../errors.js';
-import { DomHelper } from '../internal/dom_helper.js';
+import type { DomHelper } from '../internal/dom_helper.js';
+import { BaseExtractor } from '../internal/base_extractor.js';
 import { MatchDetector } from '../internal/match_detector.js';
+import {
+  formatRetencionesReceptor,
+  obtainRetencionesReceptor,
+} from '../internal/retenciones_receptor.js';
 import { retencionesNodeName } from '../utils/constants.js';
-import { formatForeignTaxId20 } from './standards/format_foreign_tax_id20.js';
 import { formatRfcXml } from './standards/format_rfc_xml.js';
 import { formatSelloLast8 } from './standards/format_sello_last8.js';
 import { formatTotal18x6 } from './standards/format_total18x6.js';
 
-export class Retenciones20 implements ExpressionExtractorInterface {
-  private readonly _matchDetector: MatchDetector;
-
+export class Retenciones20 extends BaseExtractor {
   public constructor() {
-    this._matchDetector = new MatchDetector(
-      'http://www.sat.gob.mx/esquemas/retencionpago/2',
-      retencionesNodeName,
-      'Version',
-      '2.0',
+    super(
+      new MatchDetector(
+        'http://www.sat.gob.mx/esquemas/retencionpago/2',
+        retencionesNodeName,
+        'Version',
+        '2.0',
+      ),
+      'The document is not a RET 2.0',
     );
   }
 
@@ -25,81 +27,28 @@ export class Retenciones20 implements ExpressionExtractorInterface {
     return 'RET20';
   }
 
-  public matches(document: Document): boolean {
-    return this._matchDetector.matches(document);
-  }
-
-  public obtain(document: Document): Record<string, string> {
-    if (!this.matches(document)) {
-      throw new UnmatchedDocumentError('The document is not a RET 2.0');
-    }
-
-    const helper = new DomHelper(document);
-
-    const uuid = helper.getAttribute(
-      retencionesNodeName,
-      'retenciones:Complemento',
-      'tfd:TimbreFiscalDigital',
-      'UUID',
-    );
-    const rfcEmisor = helper.getAttribute(retencionesNodeName, 'retenciones:Emisor', 'RfcE');
-    const { rfcReceptorKey, rfcReceptor } = this.obtainReceptorValues(helper);
-
-    const total = helper.getAttribute(
-      retencionesNodeName,
-      'retenciones:Totales',
-      'MontoTotOperacion',
-    );
-    const sello = helper.getAttribute(retencionesNodeName, 'Sello');
-
-    return {
-      id: uuid,
-      re: rfcEmisor,
-      [rfcReceptorKey]: rfcReceptor,
-      tt: total,
-      fe: sello,
-    };
-  }
-
-  public extract(document: Document): string {
-    return this.format(this.obtain(document));
-  }
-
   public format(values: Record<string, string>): string {
-    const receptor = values.nr
-      ? `nr=${formatForeignTaxId20(values.nr)}`
-      : `rr=${formatRfcXml(values.rr || '')}`;
-
     return `https://prodretencionverificacion.clouda.sat.gob.mx/?${[
       `id=${values.id || ''}`,
       `re=${formatRfcXml(values.re || '')}`,
-      receptor,
+      formatRetencionesReceptor(values),
       `tt=${formatTotal18x6(values.tt || '')}`,
       `fe=${formatSelloLast8(values.fe || '')}`,
     ].join('&')}`;
   }
 
-  private obtainReceptorValues(helper: DomHelper): { rfcReceptorKey: string; rfcReceptor: string } {
-    const rfcNacional = helper.findAttribute(
-      retencionesNodeName,
-      'retenciones:Receptor',
-      'retenciones:Nacional',
-      'RfcR',
-    );
-    if (rfcNacional !== null) {
-      return { rfcReceptorKey: 'rr', rfcReceptor: rfcNacional };
-    }
-
-    const numRegIdTrib = helper.findAttribute(
-      retencionesNodeName,
-      'retenciones:Receptor',
-      'retenciones:Extranjero',
-      'NumRegIdTribR',
-    );
-    if (numRegIdTrib !== null) {
-      return { rfcReceptorKey: 'nr', rfcReceptor: numRegIdTrib };
-    }
-
-    throw new AttributeNotFoundError('RET 2.0 receiver tax id cannot be found');
+  protected obtainValues(helper: DomHelper): Record<string, string> {
+    return {
+      id: helper.getAttribute(
+        retencionesNodeName,
+        'retenciones:Complemento',
+        'tfd:TimbreFiscalDigital',
+        'UUID',
+      ),
+      re: helper.getAttribute(retencionesNodeName, 'retenciones:Emisor', 'RfcE'),
+      ...obtainRetencionesReceptor(helper, 'RfcR', 'NumRegIdTribR', 'RET 2.0'),
+      tt: helper.getAttribute(retencionesNodeName, 'retenciones:Totales', 'MontoTotOperacion'),
+      fe: helper.getAttribute(retencionesNodeName, 'Sello'),
+    };
   }
 }

@@ -10,34 +10,37 @@ export class MatchDetector {
   ) {}
 
   public check(document?: Document): void {
-    const documentElement = document?.documentElement;
-    if (!documentElement) {
-      throw new UnmatchedDocumentError('Document does not have root element');
-    }
-
-    if (documentElement.namespaceURI !== this.namespaceUri) {
-      throw new UnmatchedDocumentError('Document root element namespace does not match');
-    }
-
-    if (documentElement.nodeName !== this.elementName) {
-      throw new UnmatchedDocumentError('Document root element name does not match');
-    }
-
-    if (documentElement.getAttribute(this.versionName) !== this.versionValue) {
-      throw new UnmatchedDocumentError('Document root element version attribute does not match');
+    const mismatch = this.findMismatch(document);
+    if (mismatch !== null) {
+      throw new UnmatchedDocumentError(mismatch);
     }
   }
 
   public matches(document?: Document): boolean {
+    return this.findMismatch(document) === null;
+  }
+
+  /**
+   * Return the reason why the document does not match, or null when it matches
+   */
+  private findMismatch(document?: Document): string | null {
     const documentElement = document?.documentElement;
     if (!documentElement) {
-      return false;
+      return 'Document does not have root element';
     }
 
-    return (
-      documentElement.namespaceURI === this.namespaceUri
-      && documentElement.nodeName === this.elementName
-      && documentElement.getAttribute(this.versionName) === this.versionValue
-    );
+    if (documentElement.namespaceURI !== this.namespaceUri) {
+      return 'Document root element namespace does not match';
+    }
+
+    if (documentElement.nodeName !== this.elementName) {
+      return 'Document root element name does not match';
+    }
+
+    if (documentElement.getAttribute(this.versionName) !== this.versionValue) {
+      return 'Document root element version attribute does not match';
+    }
+
+    return null;
   }
 }

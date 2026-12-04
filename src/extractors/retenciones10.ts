@@ -1,22 +1,24 @@
-import type { Document } from '@nodecfdi/cfdi-core';
-import type { ExpressionExtractorInterface } from '../types.js';
-import { AttributeNotFoundError, UnmatchedDocumentError } from '../errors.js';
-import { DomHelper } from '../internal/dom_helper.js';
+import type { DomHelper } from '../internal/dom_helper.js';
+import { BaseExtractor } from '../internal/base_extractor.js';
 import { MatchDetector } from '../internal/match_detector.js';
+import {
+  formatRetencionesReceptor,
+  obtainRetencionesReceptor,
+} from '../internal/retenciones_receptor.js';
 import { retencionesNodeName } from '../utils/constants.js';
-import { formatForeignTaxId20 } from './standards/format_foreign_tax_id20.js';
 import { formatRfcXml } from './standards/format_rfc_xml.js';
 import { formatTotal10x6 } from './standards/format_total10x6.js';
 
-export class Retenciones10 implements ExpressionExtractorInterface {
-  private readonly _matchDetector: MatchDetector;
-
+export class Retenciones10 extends BaseExtractor {
   public constructor() {
-    this._matchDetector = new MatchDetector(
-      'http://www.sat.gob.mx/esquemas/retencionpago/1',
-      retencionesNodeName,
-      'Version',
-      '1.0',
+    super(
+      new MatchDetector(
+        'http://www.sat.gob.mx/esquemas/retencionpago/1',
+        retencionesNodeName,
+        'Version',
+        '1.0',
+      ),
+      'The document is not a RET 1.0',
     );
   }
 
@@ -24,27 +26,16 @@ export class Retenciones10 implements ExpressionExtractorInterface {
     return 'RET10';
   }
 
-  public matches(document: Document): boolean {
-    return this._matchDetector.matches(document);
+  public format(values: Record<string, string>): string {
+    return `?${[
+      `re=${formatRfcXml(values.re || '')}`,
+      formatRetencionesReceptor(values),
+      `tt=${formatTotal10x6(values.tt || '')}`,
+      `id=${values.id || ''}`,
+    ].join('&')}`;
   }
 
-  public obtain(document: Document): Record<string, string> {
-    if (!this.matches(document)) {
-      throw new UnmatchedDocumentError('The document is not a RET 1.0');
-    }
-
-    const helper = new DomHelper(document);
-
-    const uuid = helper.getAttribute(
-      retencionesNodeName,
-      'retenciones:Complemento',
-      'tfd:TimbreFiscalDigital',
-      'UUID',
-    );
-    const rfcEmisor = helper.getAttribute(retencionesNodeName, 'retenciones:Emisor', 'RFCEmisor');
-
-    const { rfcReceptorKey, rfcReceptor } = this.obtainReceptorValues(helper);
-
+  protected obtainValues(helper: DomHelper): Record<string, string> {
     const total = helper.getAttribute(
       retencionesNodeName,
       'retenciones:Totales',
@@ -52,51 +43,15 @@ export class Retenciones10 implements ExpressionExtractorInterface {
     );
 
     return {
-      re: rfcEmisor,
-      [rfcReceptorKey]: rfcReceptor,
+      re: helper.getAttribute(retencionesNodeName, 'retenciones:Emisor', 'RFCEmisor'),
+      ...obtainRetencionesReceptor(helper, 'RFCRecep', 'NumRegIdTrib', 'RET 1.0'),
       tt: formatTotal10x6(total),
-      id: uuid,
+      id: helper.getAttribute(
+        retencionesNodeName,
+        'retenciones:Complemento',
+        'tfd:TimbreFiscalDigital',
+        'UUID',
+      ),
     };
-  }
-
-  public extract(document: Document): string {
-    return this.format(this.obtain(document));
-  }
-
-  public format(values: Record<string, string>): string {
-    const receptor = values.nr
-      ? `nr=${formatForeignTaxId20(values.nr)}`
-      : `rr=${formatRfcXml(values.rr || '')}`;
-
-    return `?${[
-      `re=${formatRfcXml(values.re || '')}`,
-      receptor,
-      `tt=${formatTotal10x6(values.tt || '')}`,
-      `id=${values.id || ''}`,
-    ].join('&')}`;
-  }
-
-  private obtainReceptorValues(helper: DomHelper): { rfcReceptorKey: string; rfcReceptor: string } {
-    const rfcNacional = helper.findAttribute(
-      retencionesNodeName,
-      'retenciones:Receptor',
-      'retenciones:Nacional',
-      'RFCRecep',
-    );
-    if (rfcNacional !== null) {
-      return { rfcReceptorKey: 'rr', rfcReceptor: rfcNacional };
-    }
-
-    const numRegIdTrib = helper.findAttribute(
-      retencionesNodeName,
-      'retenciones:Receptor',
-      'retenciones:Extranjero',
-      'NumRegIdTrib',
-    );
-    if (numRegIdTrib !== null) {
-      return { rfcReceptorKey: 'nr', rfcReceptor: numRegIdTrib };
-    }
-
-    throw new AttributeNotFoundError('RET 1.0 receiver tax id cannot be found');
   }
 }

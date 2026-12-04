@@ -37,15 +37,11 @@ export class DiscoverExtractor implements ExpressionExtractorInterface {
   }
 
   public obtain(document: Document): Record<string, string> {
-    const discovered = this.getFirstMatch(document);
-
-    return discovered.obtain(document);
+    return this.getFirstMatch(document).obtain(document);
   }
 
   public extract(document: Document): string {
-    const discovered = this.getFirstMatch(document);
-
-    return discovered.extract(document);
+    return this.getFirstMatch(document).extract(document);
   }
 
   public format(values: Record<string, string>, type = ''): string {
@@ -56,13 +52,9 @@ export class DiscoverExtractor implements ExpressionExtractorInterface {
       );
     }
 
-    if ('type' in values) {
-      const { type: _type, ...rest } = values;
+    const { type: _type, ...rest } = values;
 
-      return extractor.format(rest);
-    }
-
-    return extractor.format(values);
+    return extractor.format(rest);
   }
 
   protected findByUniqueName(uniqueName: string): ExpressionExtractorInterface | null {
