@@ -53,6 +53,39 @@ Ejemplo de expresión para RET 2.0:
 https://prodretencionverificacion.clouda.sat.gob.mx/?id=ad662d33-6934-459c-a128-BDf0393f0f44&re=XAXX010101000&nr=12345678901234567890&tt=1234567890.12&fe=/OAgdg==
 ```
 
+## Inicio rápido
+
+Instala el paquete:
+
+```bash
+# pnpm
+pnpm add @nodecfdi/cfdi-expresiones
+
+# npm
+npm install @nodecfdi/cfdi-expresiones
+
+# yarn
+yarn add @nodecfdi/cfdi-expresiones
+
+# bun
+bun add @nodecfdi/cfdi-expresiones
+```
+
+Extrae la expresión de un XML (CFDI o Retenciones):
+
+```ts
+import { readFileSync } from 'node:fs';
+import { newDocumentContent } from '@nodecfdi/cfdi-core';
+import { DiscoverExtractor } from '@nodecfdi/cfdi-expresiones';
+
+const xml = readFileSync('cfdi.xml', 'utf8');
+const document = newDocumentContent(xml);
+const extractor = new DiscoverExtractor();
+
+const expression = extractor.extract(document);
+console.log(expression);
+```
+
 ## Documentación
 
 La documentación está disponible en el sitio web [NodeCfdi](https://nodecfdi.com/packages/cfdi-expresiones/getting-started/)

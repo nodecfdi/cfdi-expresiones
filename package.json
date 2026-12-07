@@ -121,5 +121,11 @@
         "pnpm run changelog"
       ]
     }
+  },
+  "nodecfdi": {
+    "title": "CFDI Expresiones",
+    "icon": "i-tabler-qrcode",
+    "category": "cfdi",
+    "featured": true
   }
 }
